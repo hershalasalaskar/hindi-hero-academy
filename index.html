@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hindi Hero Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--green:#58cc02;
+--darkgreen:#46a302;
+--blue:#1cb0f6;
+--yellow:#ffd900;
+--bg:#f7f7f7;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:var(--bg);
+}
+
+header{
+background:var(--green);
+color:white;
+padding:20px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin:20px 0;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:16px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+text-align:center;
+}
+
+.big{
+font-size:28px;
+font-weight:bold;
+color:var(--green);
+margin-top:10px;
+}
+
+.section-title{
+margin-top:30px;
+margin-bottom:15px;
+}
+
+.lesson-menu{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+button{
+border:none;
+padding:14px 22px;
+border-radius:15px;
+cursor:pointer;
+font-size:16px;
+font-weight:600;
+transition:.3s;
+}
+
+.primary{
+background:var(--green);
+color:white;
+}
+
+.primary:hover{
+background:var(--darkgreen);
+}
+
+.lesson-card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.1);
+margin-top:15px;
+}
+
+.xp-btn{
+margin-top:20px;
+background:var(--blue);
+color:white;
+}
+
+.quiz{
+margin-top:20px;
+padding:15px;
+background:#eef8ff;
+border-radius:12px;
+}
+
+.option{
+display:block;
+width:100%;
+margin-top:10px;
+background:white;
+border:2px solid #ddd;
+color:#333;
+text-align:left;
+}
+
+.option:hover{
+border-color:var(--blue);
+}
+
+.badge{
+display:inline-block;
+padding:8px 15px;
+background:#ffe36e;
+border-radius:999px;
+margin-top:12px;
+font-weight:600;
+}
+
+footer{
+margin-top:40px;
+text-align:center;
+padding:20px;
+color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇮🇳 Hindi Hero Academy</h1>
+<p>Grade 6 CBSE Hindi Learning</p>
+</header>
+
+<div class="container">
+
+<div class="dashboard">
+
+<div class="card">
+⭐ XP
+<div class="big" id="xp">0</div>
+</div>
+
+<div class="card">
+🏆 Level
+<div class="big" id="level">1</div>
+</div>
+
+<div class="card">
+🔥 Lessons
+<div class="big" id="lessons">0</div>
+</div>
+
+</div>
+
+<h2 class="section-title">Choose a Lesson</h2>
+
+<div class="lesson-menu">
+
+<button class="primary" onclick="showChapter()">
+📖 Chapter 8
+</button>
+
+<button class="primary" onclick="showGrammar()">
+✍ Visheshan
+</button>
+
+</div>
+
+<div id="content">
+
+<div class="lesson-card">
+<h2>Welcome!</h2>
+
+<p>
+Choose Chapter 8 or Visheshan to begin learning.
+</p>
+
+<p style="margin-top:15px;">
+Complete lessons to earn XP and badges.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+Hindi Hero Academy Prototype v1
+</footer>
+
+<script>
+
+let xp =
+Number(localStorage.getItem("xp")) || 0;
+
+let lessons =
+Number(localStorage.getItem("lessons")) || 0;
+
+updateDashboard();
+
+function updateDashboard(){
+
+document.getElementById("xp").textContent = xp;
+
+document.getElementById("lessons").textContent =
+lessons;
+
+let level =
+Math.floor(xp/100)+1;
+
+document.getElementById("level")
+.textContent=level;
+
+}
+
+function gainXP(points){
+
+xp += points;
+lessons++;
+
+localStorage.setItem("xp",xp);
+localStorage.setItem("lessons",lessons);
+
+updateDashboard();
+
+alert(
+"🎉 Great Job! +" +
+points +
+" XP earned!"
+);
+
+}
+
+function showChapter(){
+
+document.getElementById("content").innerHTML = `
+
+<div class="lesson-card">
+
+<h2>📖 Chapter 8</h2>
+
+<h3>सत्रिया और बिहू नृत्य</h3>
+
+<p>
+Today we travel to Assam and learn
+about two famous dance forms.
+</p>
+
+<br>
+
+<p>
+🗺️ Assam is a state in North-East India.
+</p>
+
+<p>
+💃 Bihu is a famous traditional dance.
+</p>
+
+<p>
+🕺 Sattriya is a classical dance form.
+</p>
+
+<div class="quiz">
+
+<h3>Quick Quiz</h3>
+
+<p>
+Which state is associated with Bihu?
+</p>
+
+<button class="option"
+onclick="quizCorrect()">
+Assam
+</button>
+
+<button class="option">
+Punjab
+</button>
+
+<button class="option">
+Gujarat
+</button>
+
+</div>
+
+<button
+class="xp-btn"
+onclick="gainXP(50)">
+✅ Complete Chapter
+</button>
+
+<div class="badge">
+🏆 Assam Explorer
+</div>
+
+</div>
+
+`;
+
+}
+
+function showGrammar(){
+
+document.getElementById("content").innerHTML = `
+
+<div class="lesson-card">
+
+<h2>✍ Grammar Lesson</h2>
+
+<h3>विशेषण (Adjective)</h3>
+
+<p>
+विशेषण means a describing word.
+</p>
+
+<br>
+
+<p>
+🌹 लाल फूल
+</p>
+
+<p>
+🏠 सुंदर घर
+</p>
+
+<p>
+🥭 मीठा आम
+</p>
+
+<p>
+The words लाल,
+सुंदर and मीठा are adjectives.
+</p>
+
+<div class="quiz">
+
+<h3>Quick Quiz</h3>
+
+<p>
+In "सुंदर घर",
+which word is the adjective?
+</p>
+
+<button class="option"
+onclick="quizCorrect()">
+सुंदर
+</button>
+
+<button class="option">
+घर
+</button>
+
+<button class="option">
+दोनों
+</button>
+
+</div>
+
+<button
+class="xp-btn"
+onclick="gainXP(40)">
+✅ Complete Grammar Lesson
+</button>
+
+<div class="badge">
+🏆 Adjective Detective
+</div>
+
+</div>
+
+`;
+
+}
+
+function quizCorrect(){
+
+alert(
+"✅ Correct! Excellent work!"
+);
+
+}
+
+</script>
+
+</body>
+</html>
